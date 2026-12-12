@@ -1,11 +1,15 @@
 import streamlit as st
 from pypdf import PdfReader,PdfWriter
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+ques_path = BASE_DIR / "assets" / "QuestionsTough.pdf"
+ans_path = BASE_DIR / "assets" / "answer_sheet.pdf"
 st.header(f"Welcome {st.session_state.name}")
 st.divider()
 st.subheader("Your question paper is provided below : ")
 st.write("<u>Optional Questions :</u> Section A->Q4, Section B->Q3,Q4. No marks are given for optional questions",unsafe_allow_html=True)
-ques_path=r"C:\Users\Ali\Desktop\QuestionsTough.pdf"
-ans_path = r"C:\Users\Ali\Desktop\answer_sheet.pdf"
 st.pdf(ques_path,height=400)
 st.divider()
 if "answer_sheet" not in st.session_state:
