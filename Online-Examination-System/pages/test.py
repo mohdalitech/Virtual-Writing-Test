@@ -89,9 +89,10 @@ if  st.session_state.answer_submit:
         pdf_data,
         auto_regenerate=False
     )
-    with open("filled_answer_sheet.pdf", "wb") as output_file:
+    output_path=BASE_DIR / "filled_answer_sheet.pdf"
+    with open(output_path, "wb") as output_file:
         writer.write(output_file)
-    st.pdf("filled_answer_sheet.pdf", height=600)
+    st.pdf(output_path, height=600)
     st.switch_page("pages/results.py")
 
 
