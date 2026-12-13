@@ -4,8 +4,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-ques_path = BASE_DIR / "assets" / "QuestionsTough.pdf"
-ans_path = BASE_DIR / "assets" / "answer_sheet.pdf"
+ques_path = BASE_DIR / "asset" / "QuestionsTough.pdf"
+ans_path = BASE_DIR / "asset" / "answer_sheet.pdf"
 st.header(f"Welcome {st.session_state.name}")
 st.divider()
 st.subheader("Your question paper is provided below : ")
