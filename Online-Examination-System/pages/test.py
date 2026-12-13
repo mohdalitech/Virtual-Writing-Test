@@ -27,7 +27,8 @@ def disable_answer(): #callback function
     st.session_state.answer_disable=True
     st.session_state.answer_visible=False
     st.session_state.answer_submit=True
-    for key in ["roll_no", "sec_a_1", "sec_a_2", "sec_a_3",
+    st.session_state.saved_roll_no=st.session_state.rollNo
+    for key in ["sec_a_1", "sec_a_2", "sec_a_3",
                 "sec_a_4", "sec_a_5", "sec_b_1", "sec_b_2",
                 "sec_b_3", "sec_b_4", "sec_b_5"]:
         st.session_state["saved_"+key] = st.session_state[key]
@@ -42,7 +43,6 @@ if st.session_state.answer_sheet and st.session_state.answer_visible:
     2. Once filled all your answers, you will be displayed your complete answer sheet
     3. You cannot make any changes in the filled answer sheet
     4. It will be used for evaluation""")
-    roll_no=st.session_state.rollNo
     st.write("<b>Section A answers :</b>",unsafe_allow_html=True)
     sec_a_ans_1=st.text_input("Type your Answer 1 below :",key="sec_a_1")
     sec_a_ans_2=st.text_input("Type your Answer 2 below :",key="sec_a_2")
@@ -65,7 +65,7 @@ if  st.session_state.answer_submit:
     #inserting data into pdf:
     pdf_data = {
     "text_44r1l": "Mohd Ali",
-    "text_52k3c": roll_no,
+    "text_52k3c": st.session_state.saved_roll_no,
     "text_60r1j": exam_type,
 
     "text_47q1f": st.session_state.saved_sec_a_1,
