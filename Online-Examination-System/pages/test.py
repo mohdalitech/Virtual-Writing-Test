@@ -42,7 +42,7 @@ if st.session_state.answer_sheet and st.session_state.answer_visible:
     2. Once filled all your answers, you will be displayed your complete answer sheet
     3. You cannot make any changes in the filled answer sheet
     4. It will be used for evaluation""")
-    roll_no=st.text_input("Enter your 13 digit roll number :",key="roll_no")
+    roll_no=st.session_state.rollNo
     st.write("<b>Section A answers :</b>",unsafe_allow_html=True)
     sec_a_ans_1=st.text_input("Type your Answer 1 below :",key="sec_a_1")
     sec_a_ans_2=st.text_input("Type your Answer 2 below :",key="sec_a_2")
