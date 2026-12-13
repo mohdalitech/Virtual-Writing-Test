@@ -1,7 +1,8 @@
 import streamlit as st
 import time
 st.header("Your filled answer sheet :")
-st.pdf("filled_answer_sheet.pdf",height=600)
+output_path=BASE_DIR / "filled_answer_sheet.pdf"
+st.pdf(output_path,height=600)
 
 sec_a_mark=0
 section_a=[]
