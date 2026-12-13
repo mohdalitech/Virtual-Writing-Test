@@ -2,7 +2,7 @@ import streamlit as st
 from pypdf import PdfReader,PdfWriter
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 ques_path = BASE_DIR / "assets" / "QuestionsTough.pdf"
 ans_path = BASE_DIR / "assets" / "answer_sheet.pdf"
