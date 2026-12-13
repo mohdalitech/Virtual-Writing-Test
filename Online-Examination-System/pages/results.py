@@ -1,5 +1,7 @@
 import streamlit as st
 import time
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 st.header("Your filled answer sheet :")
 output_path=BASE_DIR / "filled_answer_sheet.pdf"
 st.pdf(output_path,height=600)
