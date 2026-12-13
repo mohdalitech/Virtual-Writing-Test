@@ -65,7 +65,7 @@ if  st.session_state.answer_submit:
     #inserting data into pdf:
     pdf_data = {
     "text_44r1l": "Mohd Ali",
-    "text_52k3c": st.session_state.saved_roll_no,
+    "text_52k3c": roll_no,
     "text_60r1j": exam_type,
 
     "text_47q1f": st.session_state.saved_sec_a_1,
